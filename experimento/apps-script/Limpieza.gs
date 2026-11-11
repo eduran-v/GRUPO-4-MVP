@@ -53,7 +53,9 @@ function limpiar_(aplicar) {
     for (let r = 1; r < datos.length; r++) {
       const p = cod(r); if (!reingreso[p]) continue;
       const s = String(datos[r][iS] || "sin-sesion"), t = new Date(datos[r][iF]).getTime();
-      const o = ((sesiones[p] ||= {})[s] ||= { inicio: t, tieneCV: false });
+      if (!sesiones[p]) sesiones[p] = {};
+      if (!sesiones[p][s]) sesiones[p][s] = { inicio: t, tieneCV: false };
+      const o = sesiones[p][s];
       o.inicio = Math.min(o.inicio, t);
       if (datos[r][iE] === "cv_enviado") o.tieneCV = true;
     }
